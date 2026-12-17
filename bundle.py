@@ -2,6 +2,7 @@
 import base64
 import re
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 root = Path(__file__).resolve().parent
 
@@ -26,3 +27,7 @@ scripts = "\n".join("<script>\n" + read(name) + "\n</script>" for name in re.fin
 page = re.sub(pattern, "", page).replace("</body>", scripts + "\n</body>")
 page += "\n<!-- DM Sans\n" + read("assets/DM-Sans-LICENSE.txt") + "\n-->\n"
 (root / "Cliprush.html").write_text(page, encoding="utf-8")
+
+# Fixed metadata keeps the archive reproducible across builds.
+with ZipFile(root / "Cliprush.zip", "w") as archive:
+    archive.writestr(ZipInfo("Cliprush.html"), page.encode("utf-8"), compress_type=ZIP_DEFLATED)
