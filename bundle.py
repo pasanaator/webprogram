@@ -17,8 +17,8 @@ def asset(name, mime):
 
 
 css = read("style.css").replace("url(assets/dm-sans.woff2)", asset("dm-sans.woff2", "font/woff2"))
-css = css.replace("url(assets/ride.png)", "var(--banner)")
-css += "\n:root{--banner:" + asset("ride.png", "image/png") + "}\n"
+css = css.replace("url(assets/moments.webp)", "var(--banner)")
+css += "\n:root{--banner:" + asset("moments.webp", "image/webp") + "}\n"
 page = read("index.html").replace('<link rel="stylesheet" href="style.css">',
                                   "<style>\n" + css + "</style>")
 # Inline scripts must run after the DOM exists, since defer only works on external scripts.
